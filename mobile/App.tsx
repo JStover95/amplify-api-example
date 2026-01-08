@@ -13,11 +13,13 @@ import { HttpRequest } from "@smithy/protocol-http";
 
 Amplify.configure(outputs);
 
-const makeRequest = async () => {
+const API_URL = "https://cmnhzm1xzg.execute-api.us-east-1.amazonaws.com";
+const API_STAGE = "prod";
+
+const makeRequest = async (path: string) => {
   const session = await fetchAuthSession();
-  const url = new URL(
-    "https://cmnhzm1xzg.execute-api.us-east-1.amazonaws.com/prod/hello"
-  );
+  const url = new URL(API_URL);
+  url.pathname = `${API_STAGE}/${path}`;
 
   if (!session.credentials) {
     throw new Error("No credentials found");
@@ -60,7 +62,7 @@ const FetchExampleComponent = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const data = await makeRequest();
+        const data = await makeRequest("hello");
         setData(data);
       } catch (error) {
         console.log("GET call failed: ", error);
