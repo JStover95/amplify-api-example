@@ -5,7 +5,7 @@ import { Amplify } from "aws-amplify";
 import { Authenticator, useAuthenticator } from "@aws-amplify/ui-react-native";
 
 import outputs from "./amplify_outputs.json";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { SignatureV4 } from "@smithy/signature-v4";
 import { fetchAuthSession } from "aws-amplify/auth";
 import { Sha256 } from "@aws-crypto/sha256-js";
@@ -13,7 +13,7 @@ import { HttpRequest } from "@smithy/protocol-http";
 
 Amplify.configure(outputs);
 
-const API_URL = "https://cmnhzm1xzg.execute-api.us-east-1.amazonaws.com";
+const API_URL = "https://ugs1n7jhvi.execute-api.us-east-1.amazonaws.com";
 const API_STAGE = "prod";
 
 const makeRequest = async (path: string) => {
@@ -90,14 +90,16 @@ const SignOutButton = () => {
 
 const App = () => {
   return (
-    <SafeAreaView>
-      <Authenticator.Provider>
-        <Authenticator>
-          <SignOutButton />
-          <FetchExampleComponent />
-        </Authenticator>
-      </Authenticator.Provider>
-    </SafeAreaView>
+    <SafeAreaProvider style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }}>
+        <Authenticator.Provider>
+          <Authenticator>
+            <SignOutButton />
+            <FetchExampleComponent />
+          </Authenticator>
+        </Authenticator.Provider>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 };
 

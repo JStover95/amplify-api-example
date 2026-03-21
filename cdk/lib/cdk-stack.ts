@@ -13,6 +13,7 @@ export class CdkStack extends cdk.Stack {
       handler: "index.handler",
       code: lambda.Code.fromInline(`
         exports.handler = async (event) => {
+          console.log('Event: ', event);
           return {
             statusCode: 200,
             headers: {

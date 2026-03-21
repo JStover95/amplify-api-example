@@ -17,7 +17,7 @@ const restApiPolicy = new Policy(backend.stack, "RestApiPolicy", {
     new PolicyStatement({
       actions: ["execute-api:Invoke"],
       resources: [
-        "arn:aws:execute-api:us-east-1:108847979114:cmnhzm1xzg/prod/*",
+        "arn:aws:execute-api:us-east-1:421565149964:ugs1n7jhvi/prod/*",
       ],
     }),
   ],
